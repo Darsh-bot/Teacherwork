@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>Vijay Sir Tribute</title>
+  <style>
+    body {
+      background-color: #0d0d0d;
+      color: #00ff66;
+      font-family: 'Courier New', monospace;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    .container {
+      padding: 50px 20px;
+      animation: fadeIn 2s ease-in-out;
+      position: relative;
+      z-index: 1;
+    }
+    .photo {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 3px solid #00ff66;
+      margin: 20px auto;
+      background: url('vijay.jpg') no-repeat center/cover;
+      box-shadow: 0 0 20px #00ff66;
+      animation: pulse 2s infinite alternate;
+    }
+    .typing {
+      display: inline-block;
+      border-right: 2px solid #00ff66;
+      white-space: nowrap;
+      overflow: hidden;
+      font-size: 1.3rem;
+      animation: typing 8s steps(50, end), blink 0.7s step-end infinite;
+    }
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+    @keyframes blink {
+      50% { border-color: transparent }
+    }
+    @keyframes pulse {
+      from { box-shadow: 0 0 10px #00ff66; }
+      to { box-shadow: 0 0 30px #00ff66; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fact {
+      margin-top: 30px;
+      font-size: 1rem;
+      color: #fff;
+      text-shadow: 0 0 10px #00ff66;
+      animation: fadeIn 3s ease-in-out;
+    }
+    .footer {
+      margin-top: 50px;
+      color: #666;
+      font-size: 0.9rem;
+    }
+    #confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <div class="container">
+    <div class="photo"></div>
+    <p class="typing">
+      "Vijay Sir की शिक्षा एक दीपक की तरह है,<br>
+      जो अज्ञान के अंधेरे में रोशनी फैलाती है।<br>
+      उनका धैर्य और सादगी,<br>
+      हम सबके लिए प्रेरणा का स्रोत है।"
+    </p>
+    <p class="fact">
+      🏰 राजस्थान तथ्य: चित्तौड़गढ़ का किला सहनशीलता का प्रतीक है — जैसे आपकी शिक्षा हमें सहनशील बनाती है।
+    </p>
+    <div class="footer">✨ Happy Teacher’s Day ✨</div>
+  </div>
+
+  <script>
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const confetti = [];
+  for (let i = 0; i < 150; i++) {
+    confetti.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      r: Math.random() * 6 + 4,
+      d: Math.random() * 20 + 10,
+      color: `hsl(${Math.random() * 360}, 100%, 50%)`,
+      tilt: Math.random() * 10 - 10,
+      tiltAngleIncremental: Math.random() * 0.07 + 0.05,
+      tiltAngle: 0
+    });
+  }
+
+  function drawConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confetti.forEach(c => {
+      ctx.beginPath();
+      ctx.lineWidth = c.r / 2;
+      ctx.strokeStyle = c.color;
+      ctx.moveTo(c.x + c.tilt + c.r / 4, c.y);
+      ctx.lineTo(c.x + c.tilt, c.y + c.tilt + c.r / 4);
+      ctx.stroke();
+    });
+    updateConfetti();
+  }
+
+  function updateConfetti() {
+    confetti.forEach(c => {
+      c.tiltAngle += c.tiltAngleIncremental;
+      c.y += (Math.cos(c.d) + 3 + c.r / 2) / 2;
+      c.x += Math.sin(c.d);
+
+      if (c.y > canvas.height) {
+        c.x = Math.random() * canvas.width;
+        c.y = -20;
+        c.tilt = Math.random() * 10 - 10;
+      }
+    });
+  }
+
+  (function animate() {
+    requestAnimationFrame(animate);
+    drawConfetti();
+  })();
+  </script>
+</body>
+</html>

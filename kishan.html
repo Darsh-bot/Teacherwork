@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>Kishan Sir Tribute</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #1e1e2f, #111);
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+    .card {
+      width: 350px;
+      padding: 30px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 0 30px rgba(0,0,0,0.5);
+      text-align: center;
+      color: #fff;
+      animation: float 4s ease-in-out infinite;
+      z-index: 1;
+    }
+    .photo {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      margin: 0 auto 20px;
+      background: url('kishan.jpg') no-repeat center/cover;
+      box-shadow: 0 0 25px #00e1ff;
+      animation: pulse 2s infinite alternate;
+    }
+    .shayari {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeIn 3s forwards;
+      animation-delay: 1s;
+    }
+    .fact {
+      font-size: 0.95rem;
+      color: #ddd;
+      opacity: 0;
+      animation: fadeIn 3s forwards;
+      animation-delay: 2s;
+    }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+    @keyframes pulse {
+      from { box-shadow: 0 0 15px #00e1ff; }
+      to { box-shadow: 0 0 35px #00e1ff; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    #confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <div class="card">
+    <div class="photo"></div>
+    <div class="shayari">
+      "कभी छात्र रहे, अब शिक्षक बने,<br>
+      Kishan Sir ज्ञान के दीप जलाए।<br>
+      धैर्य और सादगी की मिसाल,<br>
+      हर कदम हमें सच्चाई सिखाए।"
+    </div>
+    <div class="fact">
+      🌄 राजस्थान तथ्य: थार का मरुस्थल कठिनाइयों में धैर्य का प्रतीक है — जैसे आपका मार्गदर्शन हमें संभालता है।
+    </div>
+  </div>
+
+  <script>
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const confetti = [];
+  for (let i = 0; i < 150; i++) {
+    confetti.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      r: Math.random() * 6 + 4,
+      d: Math.random() * 20 + 10,
+      color: `hsl(${Math.random() * 360}, 100%, 50%)`,
+      tilt: Math.random() * 10 - 10,
+      tiltAngleIncremental: Math.random() * 0.07 + 0.05,
+      tiltAngle: 0
+    });
+  }
+
+  function drawConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confetti.forEach(c => {
+      ctx.beginPath();
+      ctx.lineWidth = c.r / 2;
+      ctx.strokeStyle = c.color;
+      ctx.moveTo(c.x + c.tilt + c.r / 4, c.y);
+      ctx.lineTo(c.x + c.tilt, c.y + c.tilt + c.r / 4);
+      ctx.stroke();
+    });
+    updateConfetti();
+  }
+
+  function updateConfetti() {
+    confetti.forEach(c => {
+      c.tiltAngle += c.tiltAngleIncremental;
+      c.y += (Math.cos(c.d) + 3 + c.r / 2) / 2;
+      c.x += Math.sin(c.d);
+
+      if (c.y > canvas.height) {
+        c.x = Math.random() * canvas.width;
+        c.y = -20;
+        c.tilt = Math.random() * 10 - 10;
+      }
+    });
+  }
+
+  (function animate() {
+    requestAnimationFrame(animate);
+    drawConfetti();
+  })();
+  </script>
+</body>
+</html>

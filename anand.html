@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>Anand Sir Tribute</title>
+  <style>
+    body {
+      background-color: #000;
+      font-family: 'Orbitron', sans-serif;
+      color: #fff;
+      text-align: center;
+      padding: 50px;
+      overflow-x: hidden;
+    }
+    .photo {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      margin: 20px auto;
+      background: url('anand.jpg') no-repeat center/cover;
+      border: 3px solid #ff0066;
+      box-shadow: 0 0 30px #ff0066, 0 0 60px #ff0066;
+      animation: pulse 1.5s infinite alternate;
+      z-index: 1;
+    }
+    .shayari {
+      font-size: 1.3rem;
+      margin-top: 20px;
+      text-shadow: 0 0 5px #ff0066, 0 0 10px #00ccff;
+      animation: glitch 3s infinite;
+      z-index: 1;
+    }
+    .fact {
+      margin-top: 25px;
+      font-size: 1rem;
+      color: #ccc;
+      opacity: 0;
+      animation: fadeIn 2s forwards;
+      animation-delay: 2s;
+      z-index: 1;
+    }
+    @keyframes pulse {
+      from { box-shadow: 0 0 20px #ff0066; }
+      to { box-shadow: 0 0 40px #00ccff; }
+    }
+    @keyframes glitch {
+      0% { transform: skew(0deg); }
+      20% { transform: skew(2deg); }
+      40% { transform: skew(-2deg); }
+      60% { transform: skew(1deg); }
+      80% { transform: skew(-1deg); }
+      100% { transform: skew(0deg); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    #confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <div class="photo"></div>
+  <div class="shayari">
+    "Anand Sir की तकनीक की समझ,<br>
+    हर समस्या का आसान हल देती है।<br>
+    थोड़े सख्त सही, मगर सच्चे मार्गदर्शक,<br>
+    हमें भविष्य की ओर ले जाती है।"
+  </div>
+  <div class="fact">
+    🏜️ राजस्थान तथ्य: जैसलमेर का "सोनार किला" तकनीकी वास्तुकला का अद्भुत नमूना है — जैसे आपकी शिक्षा हमें आधुनिक तकनीक की ओर ले जाती है।
+  </div>
+
+  <script>
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const confetti = [];
+  for (let i = 0; i < 150; i++) {
+    confetti.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      r: Math.random() * 6 + 4,
+      d: Math.random() * 20 + 10,
+      color: `hsl(${Math.random() * 360}, 100%, 50%)`,
+      tilt: Math.random() * 10 - 10,
+      tiltAngleIncremental: Math.random() * 0.07 + 0.05,
+      tiltAngle: 0
+    });
+  }
+
+  function drawConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confetti.forEach(c => {
+      ctx.beginPath();
+      ctx.lineWidth = c.r / 2;
+      ctx.strokeStyle = c.color;
+      ctx.moveTo(c.x + c.tilt + c.r / 4, c.y);
+      ctx.lineTo(c.x + c.tilt, c.y + c.tilt + c.r / 4);
+      ctx.stroke();
+    });
+    updateConfetti();
+  }
+
+  function updateConfetti() {
+    confetti.forEach(c => {
+      c.tiltAngle += c.tiltAngleIncremental;
+      c.y += (Math.cos(c.d) + 3 + c.r / 2) / 2;
+      c.x += Math.sin(c.d);
+
+      if (c.y > canvas.height) {
+        c.x = Math.random() * canvas.width;
+        c.y = -20;
+        c.tilt = Math.random() * 10 - 10;
+      }
+    });
+  }
+
+  (function animate() {
+    requestAnimationFrame(animate);
+    drawConfetti();
+  })();
+  </script>
+</body>
+</html>
